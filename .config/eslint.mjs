@@ -18,6 +18,8 @@ export default defineConfig([
             "node_modules/",
             "web/pkg/",
             "tmp/",
+            "build/",
+            "playwright-report/",
         ],
     },
     {
@@ -38,6 +40,9 @@ export default defineConfig([
                 "braceStyle": "1tbs",
             }).rules,
             "@stylistic/quotes": ["error", "double", { avoidEscape: true }],
+            // Allow free line breaks inside parentheses (call arguments,
+            // parameter lists), but keep the checks for {} and [].
+            "@stylistic/list-style": ["error", { overrides: { "()": "off" } }],
             "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
         },
         languageOptions: {
