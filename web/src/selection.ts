@@ -29,8 +29,7 @@ export async function handleSelectionChange() {
 
     if (shapes.items.length > 0) {
       shapes.items.forEach((shape) => {
-        shape.load(["id", "altTextDescription", "left", "top",
-          "width", "height", "rotation"]);
+        shape.load(["id", "altTextDescription", "left", "top", "width", "height", "rotation"]);
         shape.tags.load("items/key,items/value");
       });
       await context.sync();
